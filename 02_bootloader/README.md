@@ -1,0 +1,61 @@
+# 02. 부트로더 (TF-A + U-Boot)
+
+🟨 진행 중 — 빌드 완료, SD 카드 부팅·시리얼 콘솔 확인 전
+
+## 버전
+
+| 구성 요소 | 버전 | 설정 |
+|---|---|---|
+| TF-A | v2.16-rc0 (`9347b8bbd`) | `PLAT=sun50i_h616 DEBUG=1`, BL31만 |
+| U-Boot | v2026.10 (`5508406582f`) | `orangepi_zero3_defconfig` + [변경분](uboot-defconfig.diff) |
+| 결과물 | `u-boot-sunxi-with-spl.bin` (918,805 B) | SPL + BL31 + U-Boot + DTB 한 파일 |
+
+## 진행 상황
+
+- [x] TF-A BL31 빌드
+- [x] U-Boot 빌드, 환경 변수를 ext4 파티션(`mmc 0:2`, `/uboot.env`)에 저장하도록 변경
+- [x] [`build.sh`](build.sh)로 다시 빌드해 같은 `.config`·같은 크기 결과물이 나오는 것 확인
+- [ ] SD 카드 만들기 ([`make-sdcard.sh`](make-sdcard.sh), 아직 실제 카드로 검증 전)
+- [ ] 시리얼 콘솔로 부팅 로그 확인 → `boot-log.txt`
+- [ ] `printenv` / `setenv` / `saveenv` 동작 확인
+- [ ] `config` 명령 직접 켜서 다시 빌드
+- [ ] TFTP로 파일 받기
+- [ ] (선택) SPI NOR 플래시에 부트로더 쓰기 — 교재의 eMMC 실습 대체
+
+## 빌드
+
+```bash
+./build.sh          # LAB, OUT 환경 변수로 경로 변경 가능
+```
+
+## U-Boot 설정 변경 (교재 지시를 Orange Pi에 맞게)
+
+| 교재 (BeaglePlay) | 이 저장소 | 이유 |
+|---|---|---|
+| 환경 변수 위치 `mmc 1:2` | `mmc 0:2` | BeaglePlay는 SD가 mmc1(mmc0은 eMMC), Orange Pi Zero 3는 eMMC가 없어 SD가 mmc0 |
+| 다른 환경 변수 저장소 끄기 | FAT, SPI 플래시 저장 끔 | 기본 defconfig는 FAT과 SPI 플래시에 저장하도록 되어 있음 |
+| SPL의 ext4 환경 변수 끄기 | 기본값이 꺼져 있음 | — |
+
+## SD 카드
+
+Allwinner BROM은 파일시스템을 읽지 않고 **카드 앞쪽 8KiB 위치**에서 부트로더를 찾습니다. 그래서 교재처럼 FAT 파티션에 파일을 복사하는 대신 `dd`로 기록합니다.
+
+```text
+0        8KiB                         1MiB              129MiB            429MiB
+|  MBR  | u-boot-sunxi-with-spl.bin  |  p1 FAT32 "boot"  |  p2 ext4 "env"  |
+```
+
+- 파티션 구성(FAT32 128MB + ext4 300MB)은 교재와 같게 두었습니다. p1은 다음 단계에서 커널을 넣을 때, p2는 U-Boot 환경 변수용입니다.
+- 첫 파티션이 1MiB에서 시작해야 부트로더(약 900KB)와 겹치지 않습니다. 스크립트가 크기를 확인합니다.
+- WSL2에서는 SD 카드 리더가 바로 보이지 않을 수 있어, `image` 모드로 이미지 파일을 만든 뒤 Windows에서 balenaEtcher로 굽는 방법도 넣었습니다.
+
+```bash
+./make-sdcard.sh image sd.img        # 이미지 파일
+./make-sdcard.sh device /dev/sdX     # 카드에 직접 (확인 후 YES 입력)
+```
+
+## 다음에 확인할 것
+
+- 부팅 로그에서 `Trying to boot from MMC1`, `BL31: v2.16`, `DRAM: 1 GiB`, `Loading Environment from EXT4`
+- 첫 부팅의 `** File not found /uboot.env **`는 정상 (교재 로그와 같음). `saveenv` 후 사라지는지
+- U-Boot에서 이더넷(`SUN8I_EMAC` + Motorcomm PHY) 인식 여부

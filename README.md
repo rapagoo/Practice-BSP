@@ -6,15 +6,15 @@
 [Bootlin](https://bootlin.com/training/) 공개 교육자료(Embedded Linux, Linux Kernel and Driver Development)를 기반으로 합니다. 교재는 **BeaglePlay**(TI AM62x)용이지만 이 저장소는 **Orange Pi Zero 3**(Allwinner H618)에 맞춰 옮겨 진행했고, 그 과정에서 달라진 점을 함께 기록합니다.
 
 - 보드: Orange Pi Zero 3 (Allwinner H618, Cortex-A53, 1GB)
-- 호스트: Linux (x86_64), aarch64 크로스 컴파일
+- 호스트: WSL2 Ubuntu (x86_64), aarch64 크로스 컴파일
 - 디버깅 도구: USB-TTL 시리얼 콘솔, 로직 애널라이저, 멀티미터
 
 ## 진행 현황
 
 | 단계 | 주제 | 핵심 내용 | 상태 | 폴더 |
 |---|---|---|---|---|
-| 01 | 크로스 툴체인 | crosstool-ng로 aarch64 툴체인 직접 빌드 | ⬜ | [01_toolchain](01_toolchain) |
-| 02 | 부트로더 | TF-A(BL31) + U-Boot 빌드, SD 카드 부팅, 시리얼 콘솔 | ⬜ | [02_bootloader](02_bootloader) |
+| 01 | 크로스 툴체인 | crosstool-ng로 aarch64 툴체인 직접 빌드 | ✅ | [01_toolchain](01_toolchain) |
+| 02 | 부트로더 | TF-A(BL31) + U-Boot 빌드, SD 카드 부팅, 시리얼 콘솔 | 🟨 | [02_bootloader](02_bootloader) |
 | 03 | 커널 | mainline 커널 빌드, H618 디바이스 트리로 부팅 | ⬜ | [03_kernel](03_kernel) |
 | 04 | 루트 파일시스템 | BusyBox로 rootfs 구성, NFS 루트 부팅 | ⬜ | [04_rootfs](04_rootfs) |
 | 05 | Nunchuk 드라이버 | DT 오버레이, I2C 드라이버, input 서브시스템, 파형 캡처 | ⬜ | [05_nunchuk_driver](05_nunchuk_driver) |
@@ -43,18 +43,23 @@ docs/
 | 항목 | 교재 (BeaglePlay) | 이 저장소 (Orange Pi Zero 3) |
 |---|---|---|
 | SoC | TI AM62x | Allwinner H618 |
-| 부팅 흐름 | | |
-| U-Boot 설정 | | |
+| 툴체인 | aarch64 + R5용 32비트(arm-none-eabi) | aarch64 하나 (교재 설정 그대로, 둘 다 Cortex-A53) |
+| 부팅 흐름 | ROM → R5 SPL(`tiboot3.bin`) → TF-A → A53 SPL → U-Boot | BROM → SPL → TF-A BL31 → U-Boot |
+| TF-A | `PLAT=k3 TARGET_BOARD=lite` | `PLAT=sun50i_h616` |
+| U-Boot 빌드 | R5용, A53용 두 번 + TI 펌웨어·`k3-image-gen` | 한 번, `u-boot-sunxi-with-spl.bin` 한 파일 |
+| SD 카드에 넣는 방식 | FAT 파티션(bootable)에 파일 복사 | 카드 앞 8KiB 위치에 `dd`로 raw 기록 |
+| U-Boot 환경 변수 위치 | `mmc 1:2` | `mmc 0:2` (SD가 mmc0) |
+| 내장 저장소 | eMMC | SPI NOR 16MB |
 | 디바이스 트리 | | |
 | I2C 버스 / 핀 | | |
 
 ## 트러블슈팅 하이라이트
 
-> 진행하면서 채웁니다. 상세 기록은 [docs/troubleshooting.md](docs/troubleshooting.md)에 있습니다.
+> 상세 기록은 [docs/troubleshooting.md](docs/troubleshooting.md)에 있습니다. 부팅 흐름 비교는 [docs/boot-flow.md](docs/boot-flow.md)에 정리했습니다.
 
 | 증상 | 원인 | 해결 |
 |---|---|---|
-| | | |
+| QEMU로 실행한 aarch64 바이너리가 `ld-musl-aarch64.so.1`을 못 찾음 | 호스트에 aarch64 동적 로더 없음 | `qemu-aarch64 -L <sysroot>` |
 
 ## 배운 점
 
@@ -63,4 +68,4 @@ docs/
 ---
 
 > U-Boot, 커널 등 외부 프로젝트의 전체 소스와 빌드 결과물은 포함하지 않습니다. 이 저장소에는 직접 작성한 스크립트, 설정 조각, 패치, 드라이버 소스, 로그만 담았습니다.
-> Bootlin 교재의 실습 지시문 원문은 포함하지 않았습니다.
+> Bootlin 교재의 실습 지시문 원문은 포함하지 않았습니다. 교재: [Bootlin Embedded Linux training](https://bootlin.com/training/embedded-linux/), © Bootlin, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
