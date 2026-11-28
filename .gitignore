@@ -1,0 +1,38 @@
+# 외부 프로젝트 소스 (직접 받아서 빌드, 저장소에는 넣지 않음)
+/src/
+u-boot/
+linux/
+arm-trusted-firmware/
+trusted-firmware-a/
+busybox*/
+crosstool-ng/
+buildroot/
+
+# 툴체인·빌드 결과물
+x-tools/
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+*.order
+*.symvers
+*.dtb
+*.dtbo
+Image
+Image.gz
+zImage
+*.img
+*.bin
+*.itb
+*.cpio
+*.cpio.gz
+*.tar*
+
+# 루트 파일시스템 (NFS 내보내기 디렉터리)
+nfsroot/
+rootfs/
+
+# 로직 애널라이저 원본 캡처는 크면 제외 (README에는 PNG로 첨부)
+*.sr
+*.sal
