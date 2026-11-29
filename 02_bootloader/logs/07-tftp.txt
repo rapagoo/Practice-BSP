@@ -1,0 +1,33 @@
+# 1st try: WSL had shut itself down while idle, so no TFTP server was running
+=> setenv ipaddr 192.168.x.200
+=> setenv serverip 192.168.x.110
+=> saveenv
+Saving Environment to EXT4... file found, deleting
+update journal finished
+update journal finished
+done
+OK
+=> tftp 0x42000000 textfile.txt
+Using ethernet@5020000 device
+TFTP from server 192.168.x.110; our IP address is 192.168.x.200
+Filename 'textfile.txt'.
+Load address: 0x42000000
+Loading: T T T T T
+Abort
+
+# 2nd try: with a WSL terminal kept open
+=> tftp 0x42000000 textfile.txt
+Using ethernet@5020000 device
+TFTP from server 192.168.x.110; our IP address is 192.168.x.200
+Filename 'textfile.txt'.
+Load address: 0x42000000
+Loading: #
+         0 Bytes/s
+done
+Bytes transferred = 16 (10 hex)
+=> md 0x42000000
+42000000: 6c6c6548 7266206f 68206d6f 0a74736f  Hello from host.
+42000010: efffffd7 effffbff ffff7fff f7beffff  ................
+42000020: ffefff7f ff7fd7ff ffffffff fefffbff  ................
+42000030: ffffffff ffff7fff f7ffffff ffffffff  ................
+=>

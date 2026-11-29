@@ -1,6 +1,6 @@
 # 02. 부트로더 (TF-A + U-Boot)
 
-🟨 진행 중 — SD 카드로 U-Boot 부팅, ext4 환경 변수 저장 확인. `config` 명령·TFTP 실습 남음
+🟨 진행 중 — SD 카드로 U-Boot 부팅, ext4 환경 변수 저장, TFTP로 파일 받기 확인. `config` 명령 실습 남음
 
 ## 버전
 
@@ -21,7 +21,7 @@
 - [x] **BL31 다음에 멈추는 문제 해결** — sunxi 보드 코드가 ext4 환경 변수 위치를 몰라 콘솔 전에 멈춤 → U-Boot [패치](patches/0001-sunxi-support-environment-in-an-ext4-filesystem.patch) ([트러블슈팅 #3](../docs/troubleshooting.md))
 - [x] `printenv` / `setenv` / `saveenv` 동작 확인 — `saveenv` 없이 `reset`하면 사라지고, 저장하면 다음 부팅에 `Loading Environment from EXT4... OK` → [`logs/06-saveenv.txt`](logs/06-saveenv.txt)
 - [ ] `config` 명령 직접 켜서 다시 빌드
-- [ ] TFTP로 파일 받기
+- [x] TFTP로 파일 받기 — WSL의 `tftpd-hpa`에서 `textfile.txt`를 RAM `0x42000000`에 받아 `md`로 확인 → [`logs/07-tftp.txt`](logs/07-tftp.txt), 아래 [네트워크](#네트워크-tftp)
 - [ ] (선택) SPI NOR 플래시에 부트로더 쓰기 — 교재의 eMMC 실습 대체
 
 ## 빌드
@@ -59,8 +59,35 @@ Allwinner BROM은 파일시스템을 읽지 않고 **카드 앞쪽 8KiB 위치**
 ./make-sdcard.sh device /dev/sdX     # 카드에 직접 (확인 후 YES 입력)
 ```
 
+## 네트워크 (TFTP)
+
+다음 단계부터 커널과 DTB를 SD 카드 대신 네트워크로 받기 위한 준비입니다.
+
+```text
+            공유기 (192.168.x.1)
+           /                    \
+   보드 192.168.x.200       Windows PC 192.168.x.110
+   (U-Boot tftp)                 └ WSL2 mirrored 모드 → 같은 주소, tftpd-hpa(/srv/tftp)
+```
+
+| 교재 (BeaglePlay) | 이 저장소 | 이유 |
+|---|---|---|
+| 보드와 PC를 랜선으로 직접 연결, `192.168.0.x` | 둘 다 집 공유기에 연결, 집 대역 사용 | PC 랜 포트가 이미 공유기에 연결되어 있음 |
+| `nmcli`로 PC 쪽 IP 설정 | 필요 없음 | Windows가 공유기에서 받은 주소를 WSL이 그대로 씀 |
+| (교재에 없음) | `%UserProfile%\.wslconfig`에 `networkingMode=mirrored` | 기본 NAT 모드에서는 WSL이 `172.x` 내부망에 있어 보드가 닿지 못함 |
+| `ufw allow` | Hyper-V 방화벽 규칙 (WSL로 들어오는 UDP 69, 집 대역만) | mirrored 모드의 WSL은 Windows의 Hyper-V 방화벽이 기본으로 막음 |
+| `tftp 0x80000000` | `tftp 0x42000000` | `0x80000000`은 AM62x DRAM 시작 주소. H618 DRAM은 `0x40000000`부터 1GiB, `0x42000000`은 U-Boot 기본 `loadaddr` |
+
+```powershell
+# 관리자 PowerShell
+New-NetFirewallHyperVRule -Name "WSL-TFTP" -DisplayName "WSL TFTP (UDP 69)" -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -Protocol UDP -LocalPorts 69 -RemoteAddresses 192.168.x.0/24 -Action Allow
+```
+
+- **WSL 창을 하나 열어 둔 채로** 실습합니다. 열린 창이 없으면 WSL이 잠시 뒤 꺼져 TFTP 서버도 함께 꺼집니다([트러블슈팅 #6](../docs/troubleshooting.md)).
+- `md` 출력의 `6c6c6548`은 "Hell"을 거꾸로 읽은 것입니다. ARM은 리틀 엔디언이라 4바이트 단어를 숫자로 보이면 바이트 순서가 뒤집혀 보입니다. 오른쪽 글자 칸은 메모리 순서대로라 `Hello from host.`로 보입니다. 16바이트 뒤는 초기화되지 않은 DRAM 값입니다.
+
 ## 다음에 확인할 것
 
 - 부팅 로그에서 `Trying to boot from MMC1`, `BL31: v2.16`, `DRAM: 1 GiB`, `Loading Environment from EXT4`
 - 첫 부팅의 `** File not found /uboot.env **`는 정상 (교재 로그와 같음). `saveenv` 후 사라지는지
-- U-Boot에서 이더넷(`SUN8I_EMAC` + Motorcomm PHY) 인식 여부
+- ~~U-Boot에서 이더넷 인식 여부~~ → DHCP와 TFTP 모두 동작 확인
