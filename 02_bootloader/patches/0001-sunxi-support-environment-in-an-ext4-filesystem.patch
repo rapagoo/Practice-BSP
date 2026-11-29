@@ -1,0 +1,42 @@
+From ad920b87ee231cff2a5750254b41dd88a97cb748 Mon Sep 17 00:00:00 2001
+From: Sungrok Hong <124426439+rapagoo@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 18:34:18 +0900
+Subject: [PATCH] sunxi: support environment in an ext4 filesystem
+
+env_get_location() on sunxi only knows FAT, MMC, UBI, NAND and SPI
+flash. With CONFIG_ENV_IS_IN_EXT4=y as the only environment location,
+it returns ENVL_UNKNOWN for prio 0, env_init() then fails with -ENODEV
+and board_init_f() hangs before the console is up, right after BL31
+hands over to U-Boot proper.
+
+Return ENVL_EXT4 when booting from MMC, and use it as a fallback
+location as well.
+---
+ board/sunxi/board.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/board/sunxi/board.c b/board/sunxi/board.c
+index 3d1afec7c66..55490e71de3 100644
+--- a/board/sunxi/board.c
++++ b/board/sunxi/board.c
+@@ -150,6 +150,8 @@ enum env_location env_get_location(enum env_operation op, int prio)
+ 	case BOOT_DEVICE_MMC2:
+ 		if (prio == 0 && IS_ENABLED(CONFIG_ENV_IS_IN_FAT))
+ 			return ENVL_FAT;
++		if (prio == 0 && IS_ENABLED(CONFIG_ENV_IS_IN_EXT4))
++			return ENVL_EXT4;
+ 		if (IS_ENABLED(CONFIG_ENV_IS_IN_MMC))
+ 			return ENVL_MMC;
+ 		break;
+@@ -184,6 +186,8 @@ enum env_location env_get_location(enum env_operation op, int prio)
+ 			return ENVL_FAT;
+ 		if (IS_ENABLED(CONFIG_ENV_IS_IN_UBI))
+ 			return ENVL_UBI;
++		if (IS_ENABLED(CONFIG_ENV_IS_IN_EXT4))
++			return ENVL_EXT4;
+ 	}
+ 
+ 	return ENVL_UNKNOWN;
+-- 
+2.53.0
+

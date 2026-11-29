@@ -1,0 +1,30 @@
+# 2026-11-29 진단 G: TF-A lts-v2.14.14 + U-Boot v2026.10, 설정 변경 없는 기본 orangepi_zero3_defconfig
+# 결과: U-Boot 프롬프트까지 정상 → 원인은 툴체인·버전이 아니라 "환경 변수를 ext4에만 저장"하도록 바꾼 설정
+# (SPL·BL31 부분은 앞 로그와 같아 생략)
+
+U-Boot 2026.10 (Nov 29 2026 - 18:31:08 +0900) Allwinner Technology
+
+CPU:   Allwinner H616 (SUN50I)
+Model: OrangePi Zero3
+DRAM:  1 GiB
+Core:  70 devices, 25 uclasses, devicetree: separate
+WDT:   Not starting watchdog@30090a0
+MMC:   mmc@4020000: 0
+Unable to read "uboot.env" from mmc0:1...
+In:    serial@5000000
+Out:   serial@5000000
+Err:   serial@5000000
+Allwinner mUSB OTG (Peripheral)
+Net:   eth0: ethernet@5020000using musb-hdrc, OUT ep1out IN ep1in STATUS ep2in
+MAC de:ad:be:ef:00:01
+HOST MAC de:ad:be:ef:00:00
+RNDIS ready
+, eth1: usb_ether
+starting USB...
+USB EHCI 1.00
+USB OHCI 1.0
+Bus usb@5200000: 1 USB Device(s) found
+Bus usb@5200400: 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot: 0
+=>
