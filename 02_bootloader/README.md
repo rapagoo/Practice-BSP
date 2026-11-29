@@ -1,6 +1,6 @@
 # 02. 부트로더 (TF-A + U-Boot)
 
-🟨 진행 중 — SD 카드로 U-Boot 프롬프트까지 부팅 확인, 환경 변수·TFTP 실습 남음
+🟨 진행 중 — SD 카드로 U-Boot 부팅, ext4 환경 변수 저장 확인. `config` 명령·TFTP 실습 남음
 
 ## 버전
 
@@ -19,7 +19,7 @@
 - [x] 이미지를 SD 카드에 굽기 (Windows, balenaEtcher)
 - [x] 시리얼 콘솔(USB-TTL, MobaXterm 115200)로 부팅 로그 확인 → [`logs/`](logs/)
 - [x] **BL31 다음에 멈추는 문제 해결** — sunxi 보드 코드가 ext4 환경 변수 위치를 몰라 콘솔 전에 멈춤 → U-Boot [패치](patches/0001-sunxi-support-environment-in-an-ext4-filesystem.patch) ([트러블슈팅 #3](../docs/troubleshooting.md))
-- [ ] `printenv` / `setenv` / `saveenv` 동작 확인
+- [x] `printenv` / `setenv` / `saveenv` 동작 확인 — `saveenv` 없이 `reset`하면 사라지고, 저장하면 다음 부팅에 `Loading Environment from EXT4... OK` → [`logs/06-saveenv.txt`](logs/06-saveenv.txt)
 - [ ] `config` 명령 직접 켜서 다시 빌드
 - [ ] TFTP로 파일 받기
 - [ ] (선택) SPI NOR 플래시에 부트로더 쓰기 — 교재의 eMMC 실습 대체

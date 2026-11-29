@@ -1,0 +1,329 @@
+U-Boot SPL 2026.10-00001-gad920b87ee23 (Nov 29 2026 - 18:34:23 +0900)
+DRAM: 1024 MiB
+Trying to boot from MMC1
+NOTICE:  BL31: v2.15.0(debug):v2.16-rc0
+NOTICE:  BL31: Built : 21:34:47, Nov 17 2026
+NOTICE:  BL31: Detected Allwinner H616 SoC (1823)
+NOTICE:  BL31: Found U-Boot DTB at 0x4a0c04b8, model: OrangePi Zero3
+INFO:    ARM GICv2 driver initialized
+INFO:    Configuring SPC Controller
+INFO:    Probing for PMIC on I2C:
+INFO:    PMIC: found AXP313
+INFO:    BL31: Platform setup done
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: cortex_a53: CPU workaround for erratum 855873 was applied
+INFO:    BL31: cortex_a53: CPU workaround for erratum 1530924 was applied
+INFO:    PSCI: Suspend is unavailable
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x4a000000
+INFO:    SPSR = 0x3c9
+INFO:    Changed devicetree.
+
+
+U-Boot 2026.10-00001-gad920b87ee23 (Nov 29 2026 - 18:34:23 +0900) Allwinner Technology
+
+CPU:   Allwinner H616 (SUN50I)
+Model: OrangePi Zero3
+DRAM:  1 GiB
+Core:  70 devices, 25 uclasses, devicetree: separate
+WDT:   Not starting watchdog@30090a0
+MMC:   mmc@4020000: 0
+** File not found /uboot.env **.
+
+** Unable to read "/uboot.env" from mmc0:2 **
+In:    serial@5000000
+Out:   serial@5000000
+Err:   serial@5000000
+Allwinner mUSB OTG (Peripheral)
+Net:   eth0: ethernet@5020000using musb-hdrc, OUT ep1out IN ep1in STATUS ep2in
+MAC de:ad:be:ef:00:01
+HOST MAC de:ad:be:ef:00:00
+RNDIS ready
+, eth1: usb_ether
+starting USB...
+USB EHCI 1.00
+USB OHCI 1.0
+Bus usb@5200000: 1 USB Device(s) found
+Bus usb@5200400: 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot: 0
+switch to partitions #0, OK
+mmc0 is current device
+Scanning mmc 0:1...
+Cannot persist EFI variables without system partition
+Loading Boot0000 'mmc 0' failed
+EFI boot manager: Cannot load any image
+
+Device 0: unknown device
+BOOTP broadcast 1
+BOOTP broadcast 2
+DHCP client bound to address 192.168.x.x (711 ms)
+*** ERROR: `serverip' not set
+Cannot autoload with TFTPGET
+missing environment variable: pxeuuid
+Retrieving file: pxelinux.cfg/01-xx-xx-xx-xx-xx-xx
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/XXXXXXXX
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/XXXXXXX
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/XXXXXX
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/XXXXX
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/XXXX
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/XXX
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/XX
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/X
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/default-arm-sunxi-sunxi
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/default-arm-sunxi
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/default-arm
+*** ERROR: `serverip' not set
+Retrieving file: pxelinux.cfg/default
+*** ERROR: `serverip' not set
+Config file not found
+BOOTP broadcast 1
+BOOTP broadcast 2
+DHCP client bound to address 192.168.x.x (743 ms)
+*** ERROR: `serverip' not set
+Cannot autoload with TFTPGET
+BOOTP broadcast 1
+BOOTP broadcast 2
+DHCP client bound to address 192.168.x.x (749 ms)
+*** ERROR: `serverip' not set
+Cannot autoload with TFTPGET
+=> <INTERRUPT>
+=> reset
+resetting ...
+
+U-Boot SPL 2026.10-00001-gad920b87ee23 (Nov 29 2026 - 18:34:23 +0900)
+DRAM: 1024 MiB
+Trying to boot from MMC1
+NOTICE:  BL31: v2.15.0(debug):v2.16-rc0
+NOTICE:  BL31: Built : 21:34:47, Nov 17 2026
+NOTICE:  BL31: Detected Allwinner H616 SoC (1823)
+NOTICE:  BL31: Found U-Boot DTB at 0x4a0c04b8, model: OrangePi Zero3
+INFO:    ARM GICv2 driver initialized
+INFO:    Configuring SPC Controller
+INFO:    Probing for PMIC on I2C:
+INFO:    PMIC: found AXP313
+INFO:    BL31: Platform setup done
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: cortex_a53: CPU workaround for erratum 855873 was applied
+INFO:    BL31: cortex_a53: CPU workaround for erratum 1530924 was applied
+INFO:    PSCI: Suspend is unavailable
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x4a000000
+INFO:    SPSR = 0x3c9
+INFO:    Changed devicetree.
+
+
+U-Boot 2026.10-00001-gad920b87ee23 (Nov 29 2026 - 18:34:23 +0900) Allwinner Technology
+
+CPU:   Allwinner H616 (SUN50I)
+Model: OrangePi Zero3
+DRAM:  1 GiB
+Core:  70 devices, 25 uclasses, devicetree: separate
+WDT:   Not starting watchdog@30090a0
+MMC:   mmc@4020000: 0
+** File not found /uboot.env **.
+
+** Unable to read "/uboot.env" from mmc0:2 **
+In:    serial@5000000
+Out:   serial@5000000
+Err:   serial@5000000
+Allwinner mUSB OTG (Peripheral)
+Net:   eth0: ethernet@5020000using musb-hdrc, OUT ep1out IN ep1in STATUS ep2in
+MAC de:ad:be:ef:00:01
+HOST MAC de:ad:be:ef:00:00
+RNDIS ready
+, eth1: usb_ether
+starting USB...
+USB EHCI 1.00
+USB OHCI 1.0
+Bus usb@5200000: 1 USB Device(s) found
+Bus usb@5200400: 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot: 0
+=> printenv
+arch=arm
+baudrate=115200
+board=sunxi
+board_name=sunxi
+boot_a_script=load ${devtype} ${devnum}:${distro_bootpart} ${scriptaddr} ${prefix}${script}; source ${scriptaddr}
+boot_efi_binary=load ${devtype} ${devnum}:${distro_bootpart} ${kernel_addr_r} efi/boot/bootaa64.efi; if fdt addr -q ${fdt_addr_r}; then bootefi ${kernel_addr_r} ${fdt_addr_r};else bootefi ${kernel_addr_r} ${fdtcontroladdr};fi
+boot_efi_bootmgr=if fdt addr -q ${fdt_addr_r}; then bootefi bootmgr ${fdt_addr_r};else bootefi bootmgr;fi
+boot_extlinux=sysboot ${devtype} ${devnum}:${distro_bootpart} any ${scriptaddr} ${prefix}${boot_syslinux_conf}
+boot_net_usb_start=usb start
+boot_prefixes=/ /boot/
+boot_script_dhcp=boot.scr.uimg
+boot_scripts=boot.scr.uimg boot.scr
+boot_syslinux_conf=extlinux/extlinux.conf
+boot_targets=fel mmc0 usb0 pxe dhcp
+bootcmd=run distro_bootcmd
+bootcmd_dhcp=devtype=dhcp; run boot_net_usb_start; if dhcp ${scriptaddr} ${boot_script_dhcp}; then source ${scriptaddr}; fi;setenv efi_fdtfile ${fdtfile}; setenv efi_old_vci ${bootp_vci};setenv efi_old_arch ${bootp_arch};setenv bootp_vci PXEClient:Arch:00011:UNDI:003000;setenv bootp_arch 0xb;if dhcp ${kernel_addr_r}; then tftpboot ${fdt_addr_r} dtb/${efi_fdtfile};if fdt addr -q ${fdt_addr_r}; then bootefi ${kernel_addr_r} ${fdt_addr_r}; else bootefi ${kernel_addr_r} ${fdtcontroladdr};fi;fi;setenv bootp_vci ${efi_old_vci};setenv bootp_arch ${efi_old_arch};setenv efi_fdtfile;setenv efi_old_arch;setenv efi_old_vci;
+bootcmd_fel=if test -n ${fel_booted} && test -n ${fel_scriptaddr}; then echo '(FEL boot)'; source ${fel_scriptaddr}; fi
+bootcmd_mmc0=devnum=0; run mmc_boot
+bootcmd_pxe=run boot_net_usb_start; dhcp; if pxe get; then pxe boot; fi
+bootcmd_usb0=devnum=0; run usb_boot
+bootdelay=3
+bootm_size=0xa000000
+console=ttyS0,115200
+cpu=armv8
+dfu_alt_info_ram=kernel ram 0x40080000 0x1000000;fdt ram 0x4FA00000 0x100000;ramdisk ram 0x4FF00000 0x4000000
+distro_bootcmd=for target in ${boot_targets}; do run bootcmd_${target}; done
+efi_dtb_prefixes=/ /dtb/ /dtb/current/
+eth1addr=de:ad:be:ef:00:01
+ethaddr=xx:xx:xx:xx:xx:xx
+fdt_addr_r=0x4FA00000
+fdtcontroladdr=7bf0c6c0
+fdtfile=allwinner/sun50i-h618-orangepi-zero3.dtb
+fdtoverlay_addr_r=0x4FE00000
+kernel_addr_r=0x40080000
+kernel_comp_addr_r=0x44000000
+kernel_comp_size=0xb000000
+load_efi_dtb=load ${devtype} ${devnum}:${distro_bootpart} ${fdt_addr_r} ${prefix}${efi_fdtfile}
+loadaddr=0x42000000
+mmc_boot=if mmc dev ${devnum}; then devtype=mmc; run scan_dev_for_boot_part; fi
+mmc_bootdev=0
+partitions=name=loader1,start=8k,size=32k,uuid=${uuid_gpt_loader1};name=loader2,size=984k,uuid=${uuid_gpt_loader2};name=esp,size=128M,bootable,uuid=${uuid_gpt_esp};name=system,size=-,uuid=${uuid_gpt_system};
+preboot=usb start
+pxefile_addr_r=0x4FD00000
+ramdisk_addr_r=0x4FF00000
+scan_dev_for_boot=echo Scanning ${devtype} ${devnum}:${distro_bootpart}...; for prefix in ${boot_prefixes}; do run scan_dev_for_extlinux; run scan_dev_for_scripts; done;run scan_dev_for_efi;
+scan_dev_for_boot_part=if env exists distro_bootpart; then setenv devplist ${distro_bootpart}; else part list ${devtype} ${devnum} -bootable devplist; env exists devplist || setenv devplist 1; fi; for distro_bootpart in ${devplist}; do if fstype ${devtype} ${devnum}:${distro_bootpart} bootfstype; then part uuid ${devtype} ${devnum}:${distro_bootpart} distro_bootpart_uuid ; run scan_dev_for_boot; fi; done; setenv devplist
+scan_dev_for_efi=setenv efi_fdtfile ${fdtfile}; for prefix in ${efi_dtb_prefixes}; do if test -e ${devtype} ${devnum}:${distro_bootpart} ${prefix}${efi_fdtfile}; then run load_efi_dtb; fi;done;run boot_efi_bootmgr;if test -e ${devtype} ${devnum}:${distro_bootpart} efi/boot/bootaa64.efi; then echo Found EFI removable media binary efi/boot/bootaa64.efi; run boot_efi_binary; echo EFI LOAD FAILED: continuing...; fi; setenv efi_fdtfile
+scan_dev_for_extlinux=if test -e ${devtype} ${devnum}:${distro_bootpart} ${prefix}${boot_syslinux_conf}; then echo Found ${prefix}${boot_syslinux_conf}; run boot_extlinux; echo EXTLINUX FAILED: continuing...; fi
+scan_dev_for_scripts=for script in ${boot_scripts}; do if test -e ${devtype} ${devnum}:${distro_bootpart} ${prefix}${script}; then echo Found U-Boot script ${prefix}${script}; run boot_a_script; echo SCRIPT FAILED: continuing...; fi; done
+scriptaddr=0x4FC00000
+serial#=xxxxxxxxxxxxxxxx
+soc=sunxi
+stderr=serial@5000000
+stdin=serial@5000000
+stdout=serial@5000000
+usb_boot=usb start; if usb dev ${devnum}; then devtype=usb; run scan_dev_for_boot_part; fi
+usb_ignorelist=0x1050:*,
+usbnet_devaddr=de:ad:be:ef:00:01
+uuid_gpt_esp=c12a7328-f81f-11d2-ba4b-00a0c93ec93b
+uuid_gpt_system=b921b045-1df0-41c3-af44-4c6f280d3fae
+
+Environment size: 4634/65532 bytes
+=> setenv foo hello
+=> reset
+resetting ...
+
+U-Boot SPL 2026.10-00001-gad920b87ee23 (Nov 29 2026 - 18:34:23 +0900)
+DRAM: 1024 MiB
+Trying to boot from MMC1
+NOTICE:  BL31: v2.15.0(debug):v2.16-rc0
+NOTICE:  BL31: Built : 21:34:47, Nov 17 2026
+NOTICE:  BL31: Detected Allwinner H616 SoC (1823)
+NOTICE:  BL31: Found U-Boot DTB at 0x4a0c04b8, model: OrangePi Zero3
+INFO:    ARM GICv2 driver initialized
+INFO:    Configuring SPC Controller
+INFO:    Probing for PMIC on I2C:
+INFO:    PMIC: found AXP313
+INFO:    BL31: Platform setup done
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: cortex_a53: CPU workaround for erratum 855873 was applied
+INFO:    BL31: cortex_a53: CPU workaround for erratum 1530924 was applied
+INFO:    PSCI: Suspend is unavailable
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x4a000000
+INFO:    SPSR = 0x3c9
+INFO:    Changed devicetree.
+
+
+U-Boot 2026.10-00001-gad920b87ee23 (Nov 29 2026 - 18:34:23 +0900) Allwinner Technology
+
+CPU:   Allwinner H616 (SUN50I)
+Model: OrangePi Zero3
+DRAM:  1 GiB
+Core:  70 devices, 25 uclasses, devicetree: separate
+WDT:   Not starting watchdog@30090a0
+MMC:   mmc@4020000: 0
+** File not found /uboot.env **.
+
+** Unable to read "/uboot.env" from mmc0:2 **
+In:    serial@5000000
+Out:   serial@5000000
+Err:   serial@5000000
+Allwinner mUSB OTG (Peripheral)
+Net:   eth0: ethernet@5020000using musb-hdrc, OUT ep1out IN ep1in STATUS ep2in
+MAC de:ad:be:ef:00:01
+HOST MAC de:ad:be:ef:00:00
+RNDIS ready
+, eth1: usb_ether
+starting USB...
+USB EHCI 1.00
+USB OHCI 1.0
+Bus usb@5200000: 1 USB Device(s) found
+Bus usb@5200400: 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot: 0
+=> printenv foo
+## Error: "foo" not defined
+=> setenv foo hello
+=> saveenv
+Saving Environment to EXT4... update journal finished
+done
+OK
+=> reset
+resetting ...
+
+U-Boot SPL 2026.10-00001-gad920b87ee23 (Nov 29 2026 - 18:34:23 +0900)
+DRAM: 1024 MiB
+Trying to boot from MMC1
+NOTICE:  BL31: v2.15.0(debug):v2.16-rc0
+NOTICE:  BL31: Built : 21:34:47, Nov 17 2026
+NOTICE:  BL31: Detected Allwinner H616 SoC (1823)
+NOTICE:  BL31: Found U-Boot DTB at 0x4a0c04b8, model: OrangePi Zero3
+INFO:    ARM GICv2 driver initialized
+INFO:    Configuring SPC Controller
+INFO:    Probing for PMIC on I2C:
+INFO:    PMIC: found AXP313
+INFO:    BL31: Platform setup done
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: cortex_a53: CPU workaround for erratum 855873 was applied
+INFO:    BL31: cortex_a53: CPU workaround for erratum 1530924 was applied
+INFO:    PSCI: Suspend is unavailable
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x4a000000
+INFO:    SPSR = 0x3c9
+INFO:    Changed devicetree.
+
+
+U-Boot 2026.10-00001-gad920b87ee23 (Nov 29 2026 - 18:34:23 +0900) Allwinner Technology
+
+CPU:   Allwinner H616 (SUN50I)
+Model: OrangePi Zero3
+DRAM:  1 GiB
+Core:  70 devices, 25 uclasses, devicetree: separate
+WDT:   Not starting watchdog@30090a0
+MMC:   mmc@4020000: 0
+Loading Environment from EXT4... OK
+In:    serial@5000000
+Out:   serial@5000000
+Err:   serial@5000000
+Allwinner mUSB OTG (Peripheral)
+Net:   eth0: ethernet@5020000using musb-hdrc, OUT ep1out IN ep1in STATUS ep2in
+MAC de:ad:be:ef:00:01
+HOST MAC de:ad:be:ef:00:00
+RNDIS ready
+, eth1: usb_ether
+starting USB...
+USB EHCI 1.00
+USB OHCI 1.0
+Bus usb@5200000: 1 USB Device(s) found
+Bus usb@5200400: 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot: 0
+=> printenv foo
+foo=hello
+=>
