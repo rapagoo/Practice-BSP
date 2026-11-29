@@ -1,0 +1,11 @@
+# 2026-11-29 진단 D2: TF-A lts-v2.14.14 (release) + U-Boot v2026.10 (기존 설정, 디버그 UART 없음)
+# 결과: 원본과 같은 지점(BL31 → U-Boot)에서 멈춤. release 빌드라 INFO 줄은 출력되지 않음
+# → TF-A 개발 버전(v2.16-rc0)은 원인이 아님
+
+U-Boot SPL 2026.10 (Nov 29 2026 - 18:21:16 +0900)
+DRAM: 1024 MiB
+Trying to boot from MMC1
+NOTICE:  BL31: v2.14.14(release):
+NOTICE:  BL31: Built : 18:16:51, Nov 29 2026
+NOTICE:  BL31: Detected Allwinner H616 SoC (1823)
+NOTICE:  BL31: Found U-Boot DTB at 0x4a0c04b8, model: OrangePi Zero3
