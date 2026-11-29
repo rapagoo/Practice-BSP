@@ -48,4 +48,4 @@ BROM ─► SD 카드 8KiB 위치의 SPL (sunxi-spl, SRAM에서 실행)
 | 결과 파일 | `tiboot3.bin`, `tispl.bin`, `u-boot.img` | `u-boot-sunxi-with-spl.bin` |
 | 내장 저장소 | eMMC | SPI NOR 16MB |
 
-> 실제 부팅 로그로 확인한 뒤 갱신합니다.
+실제 부팅 로그: [SPL → BL31 → U-Boot](../02_bootloader/logs/05-fixed-uboot-prompt.txt). BL31이 EL3에서 U-Boot(0x4a000000)로 넘길 때 `SPSR = 0x3c9`(EL2h)로, U-Boot는 EL2에서 시작합니다.

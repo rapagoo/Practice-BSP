@@ -17,6 +17,15 @@ BL31=$(realpath build/sun50i_h616/debug/bl31.bin)
 
 # 2) U-Boot: 보드 defconfig + 환경 변수 저장 위치 변경(uboot-defconfig.diff)
 cd "$LAB/u-boot"
+
+# sunxi 보드 코드가 ext4 환경 변수 위치를 모르는 문제 수정 (docs/troubleshooting.md #3)
+for p in "$HERE"/patches/*.patch; do
+    if git apply --reverse --check "$p" 2>/dev/null; then
+        echo "already applied: $(basename "$p")"
+    else
+        git apply "$p" && echo "applied: $(basename "$p")"
+    fi
+done
 mkdir -p "$OUT"
 make O="$OUT" orangepi_zero3_defconfig
 scripts/config --file "$OUT/.config" \

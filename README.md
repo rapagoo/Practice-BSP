@@ -48,7 +48,7 @@ docs/
 | TF-A | `PLAT=k3 TARGET_BOARD=lite` | `PLAT=sun50i_h616` |
 | U-Boot 빌드 | R5용, A53용 두 번 + TI 펌웨어·`k3-image-gen` | 한 번, `u-boot-sunxi-with-spl.bin` 한 파일 |
 | SD 카드에 넣는 방식 | FAT 파티션(bootable)에 파일 복사 | 카드 앞 8KiB 위치에 `dd`로 raw 기록 |
-| U-Boot 환경 변수 위치 | `mmc 1:2` | `mmc 0:2` (SD가 mmc0) |
+| U-Boot 환경 변수 위치 | `mmc 1:2`, 설정만 바꾸면 됨 | `mmc 0:2` (SD가 mmc0), **보드 코드 패치 필요** ([#3](docs/troubleshooting.md)) |
 | 내장 저장소 | eMMC | SPI NOR 16MB |
 | 디바이스 트리 | | |
 | I2C 버스 / 핀 | | |
@@ -59,6 +59,7 @@ docs/
 
 | 증상 | 원인 | 해결 |
 |---|---|---|
+| BL31이 U-Boot로 넘긴 뒤 아무 출력 없이 멈춤 | 환경 변수를 ext4에만 두면 sunxi `env_get_location()`이 위치를 몰라 `board_init_f()`가 콘솔 전에 멈춤 | TF-A·U-Boot 버전, 설정을 하나씩 바꿔 원인을 좁힌 뒤 U-Boot 보드 코드 패치 |
 | QEMU로 실행한 aarch64 바이너리가 `ld-musl-aarch64.so.1`을 못 찾음 | 호스트에 aarch64 동적 로더 없음 | `qemu-aarch64 -L <sysroot>` |
 
 ## 배운 점
