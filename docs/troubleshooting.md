@@ -5,6 +5,7 @@
 | # | 단계 | 증상 | 원인 | 해결 |
 |---|---|---|---|---|
 | 1 | 01 | `qemu-aarch64 hello` 실행 시 `Could not open '/lib/ld-musl-aarch64.so.1'` | x86 호스트에 aarch64 musl 동적 로더가 없음 | `qemu-aarch64 -L <툴체인 sysroot>`로 로더 위치 지정 |
+| 2 | 02 | SD 이미지의 FAT32 파티션을 `fsck.fat`으로 검사하니 `Filesystem is FAT32 ... but has only 32699 clusters` 경고 | 128MiB에 기본 클러스터 크기(4KiB)를 쓰면 클러스터가 FAT32 최소치(65,525)보다 적음. 교재는 SD 카드 장치에 바로 만들어 확인하지 않은 부분 | `mkfs.vfat -s 1`로 클러스터 512B → 258,077개 |
 
 ## 예상되는 지점 (확인 전)
 

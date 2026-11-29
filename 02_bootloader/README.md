@@ -15,7 +15,8 @@
 - [x] TF-A BL31 빌드
 - [x] U-Boot 빌드, 환경 변수를 ext4 파티션(`mmc 0:2`, `/uboot.env`)에 저장하도록 변경
 - [x] [`build.sh`](build.sh)로 다시 빌드해 같은 `.config`·같은 크기 결과물이 나오는 것 확인
-- [ ] SD 카드 만들기 ([`make-sdcard.sh`](make-sdcard.sh), 아직 실제 카드로 검증 전)
+- [x] SD 카드 이미지 만들기 ([`make-sdcard.sh`](make-sdcard.sh) `image` 모드, sudo 없이) — 8KiB 위치의 `eGON.BT0` 헤더, 두 파티션 `fsck` 통과 확인
+- [ ] 이미지를 SD 카드에 굽기 (Windows)
 - [ ] 시리얼 콘솔로 부팅 로그 확인 → `boot-log.txt`
 - [ ] `printenv` / `setenv` / `saveenv` 동작 확인
 - [ ] `config` 명령 직접 켜서 다시 빌드
@@ -47,7 +48,9 @@ Allwinner BROM은 파일시스템을 읽지 않고 **카드 앞쪽 8KiB 위치**
 
 - 파티션 구성(FAT32 128MB + ext4 300MB)은 교재와 같게 두었습니다. p1은 다음 단계에서 커널을 넣을 때, p2는 U-Boot 환경 변수용입니다.
 - 첫 파티션이 1MiB에서 시작해야 부트로더(약 900KB)와 겹치지 않습니다. 스크립트가 크기를 확인합니다.
-- WSL2에서는 SD 카드 리더가 바로 보이지 않을 수 있어, `image` 모드로 이미지 파일을 만든 뒤 Windows에서 balenaEtcher로 굽는 방법도 넣었습니다.
+- WSL2에서는 SD 카드 리더가 바로 보이지 않을 수 있어, `image` 모드로 이미지 파일을 만든 뒤 Windows에서 굽습니다. `image` 모드는 루프 장치 대신 `sfdisk`로 파일에 파티션을 만들고, `mkfs.vfat --offset`과 `mkfs.ext4 -E offset=`으로 파티션 위치에 바로 파일시스템을 만들어서 **sudo가 필요 없습니다.**
+- ext4는 `-O ^metadata_csum,^orphan_file`로 만듭니다. 교재는 `metadata_csum`만 끄지만, e2fsprogs 1.47부터 기본으로 켜지는 `orphan_file`도 U-Boot ext4가 다루지 못할 수 있어 함께 껐습니다.
+- FAT32는 `-s 1`(클러스터 512B)로 만듭니다. 128MiB에서 기본 클러스터 크기로 만들면 FAT32 최소 클러스터 수(65,525개)에 못 미쳐 `fsck.fat`이 경고합니다.
 
 ```bash
 ./make-sdcard.sh image sd.img        # 이미지 파일
