@@ -1,0 +1,23 @@
+# 2026-11-29 첫 SD 부팅 (u-boot-sunxi-with-spl.bin: TF-A v2.16-rc0 DEBUG + U-Boot v2026.10)
+# 결과: BL31이 U-Boot(0x4a000000, EL2)로 넘긴 뒤 출력 없음 → U-Boot 배너 안 나옴
+
+U-Boot SPL 2026.10 (Nov 18 2026 - 20:37:02 +0900)
+DRAM: 1024 MiB
+Trying to boot from MMC1
+NOTICE:  BL31: v2.15.0(debug):v2.16-rc0
+NOTICE:  BL31: Built : 21:34:47, Nov 17 2026
+NOTICE:  BL31: Detected Allwinner H616 SoC (1823)
+NOTICE:  BL31: Found U-Boot DTB at 0x4a0c04b8, model: OrangePi Zero3
+INFO:    ARM GICv2 driver initialized
+INFO:    Configuring SPC Controller
+INFO:    Probing for PMIC on I2C:
+INFO:    PMIC: found AXP313
+INFO:    BL31: Platform setup done
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: cortex_a53: CPU workaround for erratum 855873 was applied
+INFO:    BL31: cortex_a53: CPU workaround for erratum 1530924 was applied
+INFO:    PSCI: Suspend is unavailable
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x4a000000
+INFO:    SPSR = 0x3c9
+INFO:    Changed devicetree.
