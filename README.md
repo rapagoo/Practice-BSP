@@ -14,7 +14,7 @@
 | 단계 | 주제 | 핵심 내용 | 상태 | 폴더 |
 |---|---|---|---|---|
 | 01 | 크로스 툴체인 | crosstool-ng로 aarch64 툴체인 직접 빌드 | ✅ | [01_toolchain](01_toolchain) |
-| 02 | 부트로더 | TF-A(BL31) + U-Boot 빌드, SD 카드 부팅, 시리얼 콘솔 | 🟨 | [02_bootloader](02_bootloader) |
+| 02 | 부트로더 | TF-A(BL31) + U-Boot 빌드, SD 카드 부팅, 시리얼 콘솔 | ✅ | [02_bootloader](02_bootloader) |
 | 03 | 커널 | mainline 커널 빌드, H618 디바이스 트리로 부팅 | ⬜ | [03_kernel](03_kernel) |
 | 04 | 루트 파일시스템 | BusyBox로 rootfs 구성, NFS 루트 부팅 | ⬜ | [04_rootfs](04_rootfs) |
 | 05 | Nunchuk 드라이버 | DT 오버레이, I2C 드라이버, input 서브시스템, 파형 캡처 | ⬜ | [05_nunchuk_driver](05_nunchuk_driver) |
