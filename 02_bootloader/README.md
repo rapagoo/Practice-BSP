@@ -1,6 +1,6 @@
 # 02. 부트로더 (TF-A + U-Boot)
 
-🟨 진행 중 — SD 카드로 U-Boot 부팅, ext4 환경 변수 저장, TFTP로 파일 받기 확인. `config` 명령 실습 남음
+✅ 완료 — SD 카드로 U-Boot 부팅, ext4 환경 변수 저장, TFTP로 파일 받기, `config` 명령 추가 확인. SPI NOR 쓰기는 선택 과제로 남겨 둠
 
 ## 버전
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | TF-A | v2.16-rc0 (`9347b8bbd`) | `PLAT=sun50i_h616 DEBUG=1`, BL31만 |
 | U-Boot | v2026.10 (`5508406582f`) | `orangepi_zero3_defconfig` + [변경분](uboot-defconfig.diff) + [패치 1개](patches/) |
-| 결과물 | `u-boot-sunxi-with-spl.bin` (918,805 B) | SPL + BL31 + U-Boot + DTB 한 파일 |
+| 결과물 | `u-boot-sunxi-with-spl.bin` (931,213 B) | SPL + BL31 + U-Boot + DTB 한 파일 |
 
 ## 진행 상황
 
@@ -20,7 +20,7 @@
 - [x] 시리얼 콘솔(USB-TTL, MobaXterm 115200)로 부팅 로그 확인 → [`logs/`](logs/)
 - [x] **BL31 다음에 멈추는 문제 해결** — sunxi 보드 코드가 ext4 환경 변수 위치를 몰라 콘솔 전에 멈춤 → U-Boot [패치](patches/0001-sunxi-support-environment-in-an-ext4-filesystem.patch) ([트러블슈팅 #3](../docs/troubleshooting.md))
 - [x] `printenv` / `setenv` / `saveenv` 동작 확인 — `saveenv` 없이 `reset`하면 사라지고, 저장하면 다음 부팅에 `Loading Environment from EXT4... OK` → [`logs/06-saveenv.txt`](logs/06-saveenv.txt)
-- [ ] `config` 명령 직접 켜서 다시 빌드
+- [x] `config` 명령을 켜서 다시 빌드하고(918,805 → 931,213 B) SD 카드의 부트로더를 교체, 재부팅 후 `config`로 빌드 설정이 출력되는 것 확인 → 아래 [부트로더 교체](#부트로더-교체-u-boot에서-바로)
 - [x] TFTP로 파일 받기 — WSL의 `tftpd-hpa`에서 `textfile.txt`를 RAM `0x42000000`에 받아 `md`로 확인 → [`logs/07-tftp.txt`](logs/07-tftp.txt), 아래 [네트워크](#네트워크-tftp)
 - [ ] (선택) SPI NOR 플래시에 부트로더 쓰기 — 교재의 eMMC 실습 대체
 
@@ -37,6 +37,7 @@
 | 환경 변수 위치 `mmc 1:2` | `mmc 0:2` | BeaglePlay는 SD가 mmc1(mmc0은 eMMC), Orange Pi Zero 3는 eMMC가 없어 SD가 mmc0 |
 | 다른 환경 변수 저장소 끄기 | FAT, SPI 플래시 저장 끔 | 기본 defconfig는 FAT과 SPI 플래시에 저장하도록 되어 있음 |
 | SPL의 ext4 환경 변수 끄기 | 기본값이 꺼져 있음 | — |
+| `config` 명령 켜기 | `CONFIG_CMD_CONFIG=y` | 기본값이 꺼져 있음. 켜면 빌드에 쓴 `.config`가 U-Boot 안에 압축되어 들어가고, `config` 명령으로 볼 수 있음 |
 | (교재에 없음) | `board/sunxi/board.c` 패치 | sunxi는 보드 전용 `env_get_location()`이 EXT4를 몰라, 설정만 바꾸면 콘솔도 켜지기 전에 멈춤. TI 보드는 기본 구현을 써서 설정만으로 동작 |
 
 ## SD 카드
@@ -85,6 +86,24 @@ New-NetFirewallHyperVRule -Name "WSL-TFTP" -DisplayName "WSL TFTP (UDP 69)" -Dir
 
 - **WSL 창을 하나 열어 둔 채로** 실습합니다. 열린 창이 없으면 WSL이 잠시 뒤 꺼져 TFTP 서버도 함께 꺼집니다([트러블슈팅 #6](../docs/troubleshooting.md)).
 - `md` 출력의 `6c6c6548`은 "Hell"을 거꾸로 읽은 것입니다. ARM은 리틀 엔디언이라 4바이트 단어를 숫자로 보이면 바이트 순서가 뒤집혀 보입니다. 오른쪽 글자 칸은 메모리 순서대로라 `Hello from host.`로 보입니다. 16바이트 뒤는 초기화되지 않은 DRAM 값입니다.
+
+## 부트로더 교체 (U-Boot에서 바로)
+
+카드를 빼서 다시 굽지 않고, 새 부트로더를 TFTP로 RAM에 받은 뒤 U-Boot의 `mmc write`로 SD 카드에 기록합니다.
+
+```text
+=> tftp 0x42000000 u-boot-sunxi-with-spl.bin
+=> mmc dev 0
+=> mmc write 0x42000000 0x10 0x7f0
+=> mmc read 0x44000000 0x10 0x7f0
+=> cmp.b 0x42000000 0x44000000 ${filesize}
+=> reset
+```
+
+- `tftp`가 실패했거나 받은 크기가 파일 크기와 다르면 `mmc write`를 하지 않습니다. RAM에 있던 엉뚱한 값이 부트로더 자리에 기록됩니다.
+- `mmc write`의 숫자는 512바이트 블록 단위입니다. `0x10`(16블록)은 BROM이 부트로더를 찾는 8KiB 위치이고, `0x7f0`블록을 쓰면 첫 파티션이 시작하는 1MiB 바로 앞에서 끝나 파티션과 저장된 환경 변수는 그대로 남습니다.
+- `mmc read`와 `cmp.b`는 카드에서 다시 읽어 원본과 비교하는 단계입니다.
+- 부팅이 안 되면 `make-sdcard.sh`로 만든 이미지를 다시 구워 복구합니다.
 
 ## 다음에 확인할 것
 
