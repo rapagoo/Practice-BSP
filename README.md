@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | 01 | 크로스 툴체인 | crosstool-ng로 aarch64 툴체인 직접 빌드 | ✅ | [01_toolchain](01_toolchain) |
 | 02 | 부트로더 | TF-A(BL31) + U-Boot 빌드, SD 카드 부팅, 시리얼 콘솔 | ✅ | [02_bootloader](02_bootloader) |
-| 03 | 커널 | mainline 커널 빌드, H618 디바이스 트리로 부팅 | ⬜ | [03_kernel](03_kernel) |
+| 03 | 커널 | mainline 커널 빌드, H618 디바이스 트리로 부팅 | ✅ | [03_kernel](03_kernel) |
 | 04 | 루트 파일시스템 | BusyBox로 rootfs 구성, NFS 루트 부팅 | ⬜ | [04_rootfs](04_rootfs) |
 | 05 | Nunchuk 드라이버 | DT 오버레이, I2C 드라이버, input 서브시스템, 파형 캡처 | ⬜ | [05_nunchuk_driver](05_nunchuk_driver) |
 | 06 | MPU-6050 드라이버 | STM32 HAL 구현과 리눅스 커널 드라이버 구현 비교 | ⬜ | [06_mpu6050_driver](06_mpu6050_driver) |
@@ -27,7 +27,7 @@
 ```text
 01_toolchain/        crosstool-ng 설정 파일
 02_bootloader/       TF-A + U-Boot 빌드 스크립트, 부팅 로그
-03_kernel/           커널 config 조각, 디바이스 트리 관련 패치
+03_kernel/           커널 빌드 스크립트, 부팅 로그
 04_rootfs/           BusyBox 설정, NFS 부팅 설정
 05_nunchuk_driver/   드라이버 소스, DT 오버레이, I2C 파형 캡처
 06_mpu6050_driver/   드라이버 소스, STM32 구현과의 비교 문서
@@ -50,7 +50,9 @@ docs/
 | SD 카드에 넣는 방식 | FAT 파티션(bootable)에 파일 복사 | 카드 앞 8KiB 위치에 `dd`로 raw 기록 |
 | U-Boot 환경 변수 위치 | `mmc 1:2`, 설정만 바꾸면 됨 | `mmc 0:2` (SD가 mmc0), **보드 코드 패치 필요** ([#3](docs/troubleshooting.md)) |
 | 내장 저장소 | eMMC | SPI NOR 16MB |
-| 디바이스 트리 | | |
+| 커널 SoC 설정 | `ARCH_K3`만 남김 | `ARCH_SUNXI`만 남김 |
+| 시리얼 콘솔 | `ttyS2` | `ttyS0` |
+| 디바이스 트리 | `k3-am625-beagleplay.dtb` | `sun50i-h618-orangepi-zero3.dtb` (mainline, 수정 없음) |
 | I2C 버스 / 핀 | | |
 
 ## 트러블슈팅 하이라이트

@@ -1,0 +1,48 @@
+# Image.gz 부팅 (2026-12-29)
+# 결과: U-Boot가 압축을 풀어 부팅, 01과 같은 panic까지 진행
+# (IP, PC 사용자명과 이름은 가림. "[...]" 부분은 생략: TFTP 진행 표시 '#' 줄, 01과 같은 내용의 커널 메시지)
+
+Hit any key to stop autoboot: 0
+=> printenv kernel_comp_addr_r kernel_comp_size
+kernel_comp_addr_r=0x44000000
+kernel_comp_size=0xb000000
+=> tftp ${kernel_addr_r} Image.gz
+Using ethernet@5020000 device
+TFTP from server 192.168.x.110; our IP address is 192.168.x.200
+Filename 'Image.gz'.
+Load address: 0x40080000
+Loading: ###T ##############################################################
+[...]
+         1.6 MiB/s
+done
+Bytes transferred = 9953074 (97df32 hex)
+=> tftp ${fdt_addr_r} sun50i-h618-orangepi-zero3.dtb
+Using ethernet@5020000 device
+TFTP from server 192.168.x.110; our IP address is 192.168.x.200
+Filename 'sun50i-h618-orangepi-zero3.dtb'.
+Load address: 0x4fa00000
+Loading: ##
+         603.5 KiB/s
+done
+Bytes transferred = 14838 (39f6 hex)
+=> booti ${kernel_addr_r} - ${fdt_addr_r}
+   Uncompressing Kernel Image to 0
+Moving Image from 0x40080000 to 0x40200000, end=0x41870000
+## Flattened Device Tree blob at 4fa00000
+   Booting using the fdt blob at 0x4fa00000
+Working FDT set to 4fa00000
+   Loading Device Tree to 0000000049ff9000, end 0000000049fff9f5 ... OK
+Working FDT set to 49ff9000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.6.166 (user@host) (aarch64-linux-gcc (crosstool-NG 1.28.0) 15.2.0, GNU ld (crosstool-NG 1.28.0) 2.45) #1 SMP PREEMPT Tue Dec 29 20:14:25 KST 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: OrangePi Zero3
+[...]
+[    1.865894] Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
+[    1.874148] CPU: 1 PID: 1 Comm: swapper/0 Not tainted 6.6.166 #1
+[    1.880150] Hardware name: OrangePi Zero3 (DT)
+[...]
+[    1.942929] ---[ end Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0) ]---

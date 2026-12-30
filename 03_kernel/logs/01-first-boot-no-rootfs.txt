@@ -1,0 +1,323 @@
+# 첫 커널 부팅 (2026-12-29)
+# Linux 6.6.166, 압축하지 않은 Image + sun50i-h618-orangepi-zero3.dtb를 TFTP로 RAM에 받아 booti로 부팅
+# 결과: 커널은 끝까지 올라오고, 루트 파일시스템이 아직 없어 마지막에 panic (이 단계의 정상 결과)
+# (PC 사용자명과 이름은 user@host로 가림. tftp 출력은 남기지 않아 booti부터 시작. tftp 출력은 02-bootcmd-autoboot.txt 참고)
+
+=> booti ${kernel_addr_r} - ${fdt_addr_r}
+Moving Image from 0x40080000 to 0x40200000, end=0x41870000
+## Flattened Device Tree blob at 4fa00000
+   Booting using the fdt blob at 0x4fa00000
+Working FDT set to 4fa00000
+   Loading Device Tree to 0000000049ff9000, end 0000000049fff9f5 ... OK
+Working FDT set to 49ff9000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.6.166 (user@host) (aarch64-linux-gcc (crosstool-NG 1.28.0) 15.2.0, GNU ld (crosstool-NG 1.28.0) 2.45) #1 SMP PREEMPT Tue Dec 29 20:14:25 KST 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: OrangePi Zero3
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x0000000040000000..0x000000004003ffff (256 KiB) nomap non-reusable secmon@40000000
+[    0.000000] NUMA: No NUMA configuration found
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x7fde59c0-0x7fde7fff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000004003ffff]
+[    0.000000]   node   0: [mem 0x0000000040040000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] cma: Reserved 32 MiB at 0x000000007cc00000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.5
+[    0.000000] percpu: Embedded 22 pages/cpu s49960 r8192 d31960 u90112
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyS0,115200
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 258048
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x0000000078b80000-0x000000007cb80000] (64MB)
+[    0.000000] Memory: 905832K/1048576K available (14016K kernel code, 1504K rwdata, 5032K rodata, 1664K init, 539K bss, 109976K reserved, 32768K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu:     RCU event tracing is enabled.
+[    0.000000] rcu:     RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=4.
+[    0.000000]  Trampoline variant of Tasks RCU enabled.
+[    0.000000]  Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GIC: Using split EOI/Deactivate mode
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000395] Console: colour dummy device 80x25
+[    0.000480] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.000493] pid_max: default: 32768 minimum: 301
+[    0.000571] LSM: initializing lsm=capability,integrity
+[    0.000655] VFS: Disk quotas dquot_6.6.0
+[    0.000675] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.000715] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.000728] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.002618] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.002717] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.002906] rcu: Hierarchical SRCU implementation.
+[    0.002911] rcu:     Max phase no-delay instances is 1000.
+[    0.003430] EFI services will not be available.
+[    0.003651] smp: Bringing up secondary CPUs ...
+[    0.004233] Detected VIPT I-cache on CPU1
+[    0.004306] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.004857] Detected VIPT I-cache on CPU2
+[    0.004902] CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+[    0.005413] Detected VIPT I-cache on CPU3
+[    0.005457] CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+[    0.005527] smp: Brought up 1 node, 4 CPUs
+[    0.005534] SMP: Total of 4 processors activated.
+[    0.005540] CPU features: detected: 32-bit EL0 Support
+[    0.005543] CPU features: detected: 32-bit EL1 Support
+[    0.005548] CPU features: detected: CRC32 instructions
+[    0.005616] CPU: All CPU(s) started at EL2
+[    0.005640] alternatives: applying system-wide alternatives
+[    0.007398] devtmpfs: initialized
+[    0.011105] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.011126] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.012419] pinctrl core: initialized pinctrl subsystem
+[    0.012972] DMI not present or invalid.
+[    0.013634] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.014570] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.014659] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.014758] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.014800] audit: initializing netlink subsys (disabled)
+[    0.015037] audit: type=2000 audit(0.012:1): state=initialized audit_enabled=0 res=1
+[    0.015479] thermal_sys: Registered thermal governor 'step_wise'
+[    0.015484] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.015520] cpuidle: using governor menu
+[    0.015646] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.015730] ASID allocator initialised with 65536 entries
+[    0.016182] Serial: AMBA PL011 UART driver
+[    0.018204] /soc/clock@3001000: Fixed dependency cycle(s) with /soc/rtc@7000000
+[    0.018246] /soc/interrupt-controller@3021000: Fixed dependency cycle(s) with /soc/interrupt-controller@3021000
+[    0.018352] /soc/rtc@7000000: Fixed dependency cycle(s) with /soc/clock@3001000
+[    0.018366] /soc/rtc@7000000: Fixed dependency cycle(s) with /soc/clock@7010000
+[    0.018381] /soc/clock@7010000: Fixed dependency cycle(s) with /soc/clock@3001000
+[    0.018394] /soc/clock@7010000: Fixed dependency cycle(s) with /soc/rtc@7000000
+[    0.018669] /soc/clock@3001000: Fixed dependency cycle(s) with /soc/rtc@7000000
+[    0.020832] /soc/clock@3001000: Fixed dependency cycle(s) with /soc/rtc@7000000
+[    0.020895] /soc/rtc@7000000: Fixed dependency cycle(s) with /soc/clock@3001000
+[    0.020955] /soc/rtc@7000000: Fixed dependency cycle(s) with /soc/clock@7010000
+[    0.021075] /soc/rtc@7000000: Fixed dependency cycle(s) with /soc/clock@7010000
+[    0.021134] /soc/clock@7010000: Fixed dependency cycle(s) with /soc/clock@3001000
+[    0.021198] /soc/clock@7010000: Fixed dependency cycle(s) with /soc/rtc@7000000
+[    0.022724] Modules: 27024 pages in range for non-PLT usage
+[    0.022729] Modules: 518544 pages in range for PLT usage
+[    0.023382] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.023388] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.023394] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.023398] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.023403] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.023407] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.023412] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.023416] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.024831] ACPI: Interpreter disabled.
+[    0.025274] iommu: Default domain type: Translated
+[    0.025280] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.025581] SCSI subsystem initialized
+[    0.025944] usbcore: registered new interface driver usbfs
+[    0.025980] usbcore: registered new interface driver hub
+[    0.026011] usbcore: registered new device driver usb
+[    0.026217] pps_core: LinuxPPS API ver. 1 registered
+[    0.026221] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.026236] PTP clock support registered
+[    0.026338] EDAC MC: Ver: 3.0.0
+[    0.026655] scmi_core: SCMI protocol bus registered
+[    0.026996] FPGA manager framework
+[    0.027085] Advanced Linux Sound Architecture Driver Initialized.
+[    0.028094] vgaarb: loaded
+[    0.028365] clocksource: Switched to clocksource arch_sys_counter
+[    0.028771] pnp: PnP ACPI: disabled
+[    0.035720] NET: Registered PF_INET protocol family
+[    0.035865] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.036993] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.037060] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.037132] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    0.037444] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.037535] UDP hash table entries: 512 (order: 2, 16384 bytes, linear)
+[    0.037573] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes, linear)
+[    0.037693] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.038015] RPC: Registered named UNIX socket transport module.
+[    0.038020] RPC: Registered udp transport module.
+[    0.038024] RPC: Registered tcp transport module.
+[    0.038027] RPC: Registered tcp-with-tls transport module.
+[    0.038031] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.038045] PCI: CLS 0 bytes, default 64
+[    0.038425] kvm [1]: IPA Size Limit: 40 bits
+[    0.039756] kvm [1]: vgic interrupt IRQ9
+[    0.039793] kvm [1]: Hyp mode initialized successfully
+[    0.041042] Initialise system trusted keyrings
+[    0.041245] workingset: timestamp_bits=42 max_order=18 bucket_order=0
+[    0.041546] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.041768] NFS: Registering the id_resolver key type
+[    0.041804] Key type id_resolver registered
+[    0.041809] Key type id_legacy registered
+[    0.041830] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.041836] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.041951] 9p: Installing v9fs 9p2000 file system support
+[    0.082076] Key type asymmetric registered
+[    0.082082] Asymmetric key parser 'x509' registered
+[    0.082135] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+[    0.082143] io scheduler mq-deadline registered
+[    0.082148] io scheduler kyber registered
+[    0.082179] io scheduler bfq registered
+[    0.084666] EINJ: ACPI disabled.
+[    0.092699] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.100809] loop: module loaded
+[    0.101406] megasas: 07.725.01.00-rc1
+[    0.105049] tun: Universal TUN/TAP device driver, 1.6
+[    0.105472] thunder_xcv, ver 1.0
+[    0.105515] thunder_bgx, ver 1.0
+[    0.105555] nicpf, ver 1.0
+[    0.105816] hns3: Hisilicon Ethernet Network Driver for Hip08 Family - version
+[    0.105821] hns3: Copyright (c) 2017 Huawei Corporation.
+[    0.105895] hclge is initializing
+[    0.105923] e1000: Intel(R) PRO/1000 Network Driver
+[    0.105926] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.105969] e1000e: Intel(R) PRO/1000 Network Driver
+[    0.105973] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.106021] igb: Intel(R) Gigabit Ethernet Network Driver
+[    0.106026] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    0.106066] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[    0.106070] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[    0.106169] sky2: driver version 1.30
+[    0.106627] VFIO - User Level meta-driver version: 0.3
+[    0.107610] usbcore: registered new interface driver usb-storage
+[    0.109822] sun6i-rtc 7000000.rtc: registered as rtc0
+[    0.109846] sun6i-rtc 7000000.rtc: setting system clock to 1970-01-02T00:11:10 UTC (87070)
+[    0.110214] i2c_dev: i2c /dev entries driver
+[    0.110436] mv64xxx_i2c 7081400.i2c: can't get pinctrl, bus recovery not supported
+[    0.110870] /soc/i2c@7081400/pmic@36: Fixed dependency cycle(s) with /soc/pinctrl@300b000
+[    0.112660] sdhci: Secure Digital Host Controller Interface driver
+[    0.112663] sdhci: Copyright(c) Pierre Ossman
+[    0.112876] Synopsys Designware Multimedia Card Interface Driver
+[    0.113303] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.113954] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.114430] SMCCC: SOC_ID: ID = jep106:091e:1823 Revision = 0x00000002
+[    0.115184] usbcore: registered new interface driver usbhid
+[    0.115189] usbhid: USB HID core driver
+[    0.116452] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 counters available
+[    0.117997] NET: Registered PF_PACKET protocol family
+[    0.118094] 9pnet: Installing 9P2000 support
+[    0.118160] Key type dns_resolver registered
+[    0.129533] registered taskstats version 1
+[    0.129707] Loading compiled-in X.509 certificates
+[    0.149544] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.158168] sun50i-h616-pinctrl 300b000.pinctrl: initialized sunXi PIO driver
+[    0.158750] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.158950] sun50i-h616-r-pinctrl 7022000.pinctrl: initialized sunXi PIO driver
+[    0.159244] sun50i-h616-pinctrl 300b000.pinctrl: request() failed for pin 224
+[    0.159253] sun50i-h616-pinctrl 300b000.pinctrl: pin-224 (5000000.serial) status -517
+[    0.159261] sun50i-h616-pinctrl 300b000.pinctrl: could not request pin 224 (PH0) from group PH0  on device 300b000.pinctrl
+[    0.159270] dw-apb-uart 5000000.serial: Error applying setting, reverse things back
+[    0.159545] sun50i-h616-pinctrl 300b000.pinctrl: request() failed for pin 64
+[    0.159553] sun50i-h616-pinctrl 300b000.pinctrl: pin-64 (5010000.spi) status -517
+[    0.159560] sun50i-h616-pinctrl 300b000.pinctrl: could not request pin 64 (PC0) from group PC0  on device 300b000.pinctrl
+[    0.159568] sun6i-spi 5010000.spi: Error applying setting, reverse things back
+[    0.160913] axp20x-i2c 0-0036: AXP20x variant AXP313a found
+[    0.163006] axp20x-i2c 0-0036: AXP20X driver loaded
+[    0.164036] sun50i-h616-pinctrl 300b000.pinctrl: request() failed for pin 76
+[    0.164045] sun50i-h616-pinctrl 300b000.pinctrl: pin-76 (300b000.pinctrl:76) status -517
+[    0.164171] sun50i-h616-pinctrl 300b000.pinctrl: request() failed for pin 160
+[    0.164179] sun50i-h616-pinctrl 300b000.pinctrl: pin-160 (4020000.mmc) status -517
+[    0.164188] sun50i-h616-pinctrl 300b000.pinctrl: could not request pin 160 (PF0) from group PF0  on device 300b000.pinctrl
+[    0.164196] sunxi-mmc 4020000.mmc: Error applying setting, reverse things back
+[    0.164505] sun50i-h616-pinctrl 300b000.pinctrl: request() failed for pin 80
+[    0.164513] sun50i-h616-pinctrl 300b000.pinctrl: pin-80 (300b000.pinctrl:80) status -517
+[    0.164564] sun50i-h616-pinctrl 300b000.pinctrl: request() failed for pin 224
+[    0.164572] sun50i-h616-pinctrl 300b000.pinctrl: pin-224 (5000000.serial) status -517
+[    0.164580] sun50i-h616-pinctrl 300b000.pinctrl: could not request pin 224 (PH0) from group PH0  on device 300b000.pinctrl
+[    0.164588] dw-apb-uart 5000000.serial: Error applying setting, reverse things back
+[    0.164884] sun50i-h616-pinctrl 300b000.pinctrl: request() failed for pin 64
+[    0.164891] sun50i-h616-pinctrl 300b000.pinctrl: pin-64 (5010000.spi) status -517
+[    0.164905] sun50i-h616-pinctrl 300b000.pinctrl: could not request pin 64 (PC0) from group PC0  on device 300b000.pinctrl
+[    0.164913] sun6i-spi 5010000.spi: Error applying setting, reverse things back
+[    0.166228] sun50i-h616-pinctrl 300b000.pinctrl: request() failed for pin 76
+[    0.166236] sun50i-h616-pinctrl 300b000.pinctrl: pin-76 (300b000.pinctrl:76) status -517
+[    0.167735] printk: console [ttyS0] disabled
+[    0.167817] sunxi-mmc 4020000.mmc: Got CD GPIO
+[    0.188393] 5000000.serial: ttyS0 at MMIO 0x5000000 (irq = 292, base_baud = 1500000) is a 16550A
+[    0.188447] printk: console [ttyS0] enabled
+[    0.192384] sunxi-mmc 4020000.mmc: initialized, max. request size: 16384 KB, uses new timings mode
+[    0.195573] sun6i-spi 5010000.spi: Failed to request TX DMA channel
+[    0.243301] mmc0: host does not support reading read-only switch, assuming write-enable
+[    0.243835] sun6i-spi 5010000.spi: Failed to request RX DMA channel
+[    0.251006] mmc0: new high speed SDHC card at address 0001
+[    0.341584] spi-nor spi0.0: spi-nor-generic (16384 Kbytes)
+[    0.347288] mmcblk0: mmc0:0001 SD32G 29.1 GiB
+[    0.359982] ehci-platform 5200000.usb: EHCI Host Controller
+[    0.360261] ohci-platform 5200400.usb: Generic Platform OHCI controller
+[    0.360283] ohci-platform 5200400.usb: new USB bus registered, assigned bus number 1
+[    0.360312] usb_phy_generic usb_phy_generic.1.auto: dummy supplies not allowed for exclusive requests
+[    0.360410] ohci-platform 5200400.usb: irq 296, io mem 0x05200400
+[    0.361351] clk: Disabling unused clocks
+[    0.361501] ALSA device list:
+[    0.361507]   No soundcards found.
+[    0.364303]  mmcblk0: p1 p2
+[    0.366041] ehci-platform 5200000.usb: new USB bus registered, assigned bus number 2
+[    0.417052] hub 1-0:1.0: USB hub found
+[    0.421359] ehci-platform 5200000.usb: irq 295, io mem 0x05200000
+[    0.425131] hub 1-0:1.0: 1 port detected
+[    0.448375] ehci-platform 5200000.usb: USB 2.0 started, EHCI 1.00
+[    1.795367] hub 2-0:1.0: USB hub found
+[    1.799150] hub 2-0:1.0: 1 port detected
+[    1.803502] /dev/root: Can't lookup blockdev
+[    1.807793] VFS: Cannot open root device "" or unknown-block(0,0): error -19
+[    1.814844] Please append a correct "root=" boot option; here are the available partitions:
+[    1.823212] 1f00           16384 mtdblock0
+[    1.823219]  (driver?)
+[    1.829788] b300        30535680 mmcblk0
+[    1.829795]  driver: mmcblk
+[    1.836629]   b301          131072 mmcblk0p1 5a06dcc0-01
+[    1.836636]
+[    1.843438]   b302          307200 mmcblk0p2 5a06dcc0-02
+[    1.843444]
+[    1.850246] List of all bdev filesystems:
+[    1.854257]  ext3
+[    1.854261]  ext4
+[    1.856184]  ext2
+[    1.858115]  squashfs
+[    1.860038]  vfat
+[    1.862315]
+[    1.865732] Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
+[    1.873986] CPU: 0 PID: 1 Comm: swapper/0 Not tainted 6.6.166 #1
+[    1.879988] Hardware name: OrangePi Zero3 (DT)
+[    1.884425] Call trace:
+[    1.886870]  dump_backtrace+0x90/0xf0
+[    1.890541]  show_stack+0x18/0x24
+[    1.893859]  dump_stack_lvl+0x48/0x60
+[    1.897524]  dump_stack+0x18/0x24
+[    1.900839]  panic+0x310/0x364
+[    1.903896]  mount_root_generic+0x2d0/0x33c
+[    1.908081]  mount_root+0x16c/0x31c
+[    1.911569]  prepare_namespace+0x6c/0x2a0
+[    1.915578]  kernel_init_freeable+0x244/0x284
+[    1.919933]  kernel_init+0x24/0x1dc
+[    1.923426]  ret_from_fork+0x10/0x20
+[    1.927003] SMP: stopping secondary CPUs
+[    1.930927] Kernel Offset: disabled
+[    1.934409] CPU features: 0x0,00000008,00020000,0000421b
+[    1.939715] Memory Limit: none
+[    1.942768] ---[ end Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0) ]---
